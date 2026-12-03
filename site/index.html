@@ -220,6 +220,10 @@
   .partial-banner { border: 1px solid rgba(255,138,112,.5); background: var(--coral-soft); border-radius: 12px;
     padding: 13px 16px; font-size: .92rem; margin-bottom: 14px; }
   .partial-banner b { color: var(--coral); }
+  .empty-banner { border: 1px solid var(--line2); background: var(--panel3); border-radius: 12px;
+    padding: 22px 18px; margin-bottom: 14px; text-align: center; }
+  .empty-banner .empty-head { font-size: 1.5rem; font-weight: 750; color: var(--text); }
+  .empty-banner .empty-sub { color: var(--muted); font-size: .93rem; margin-top: 7px; }
 
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; }
@@ -587,7 +591,8 @@ function toViewModel(d, opts) {
   opts = opts || {};
   let priced, unpriced;
   if (d.priced_positions) { priced = d.priced_positions; unpriced = d.unpriced_positions; }
-  else { priced = d.positions.filter(r => r.value_usd != null); unpriced = d.positions.filter(r => r.value_usd == null); }
+  else if (d.priced || d.unpriced) { priced = d.priced || []; unpriced = d.unpriced || []; }
+  else { priced = (d.positions || []).filter(r => r.value_usd != null); unpriced = (d.positions || []).filter(r => r.value_usd == null); }
   return { wallet: d.wallet, checked_at_utc: d.checked_at_utc || opts.checked_at_utc || null,
     label: d.label || opts.label || "Live check from this browser",
     net_worth_usd: d.net_worth_usd, position_count: d.position_count,
@@ -599,6 +604,15 @@ function toViewModel(d, opts) {
     verdict_index: d.verdict_index != null ? d.verdict_index : verdictIndexOf(d.verdict),
     priced, unpriced, limits: d.limits || null, sources: d.sources || opts.sources || [],
     partial: !!opts.partial, partialNote: opts.partialNote || "" };
+}
+
+function safeRenderDiagnosis(vm) {
+  try { renderDiagnosis(vm); return true; }
+  catch (e) {
+    console.error("WalletSitter render failed:", e);
+    setStatus("The check failed — nothing was fabricated to fill the gap. The worked examples above always work.");
+    return false;
+  }
 }
 
 function renderDiagnosis(vm) {
@@ -613,9 +627,14 @@ function renderDiagnosis(vm) {
   countUp(document.querySelector('[data-stat="dead"]'), vm.dead_count, v => String(Math.round(v)));
   countUp(document.querySelector('[data-stat="stable"]'), vm.stable_ratio_pct || 0, v => fmtPct(v));
 
-  // partial banner
+  // partial banner / empty-wallet banner
+  const isEmpty = !vm.partial && verdictName(vm.verdict) === "EMPTY";
   $("partialSlot").innerHTML = vm.partial
-    ? '<div class="partial-banner"><b>PARTIAL CHECK — no verdict issued.</b> ' + vm.partialNote + "</div>" : "";
+    ? '<div class="partial-banner"><b>PARTIAL CHECK — no verdict issued.</b> ' + vm.partialNote + "</div>"
+    : isEmpty
+      ? '<div class="empty-banner"><div class="empty-head">This wallet is empty — nothing in it yet.</div>' +
+        '<div class="empty-sub">The full check read this wallet\'s SOL balance and every token account, and found no balances at all. An empty result is a real result, not an error — so WalletSitter says it plainly and issues the EMPTY verdict below.</div></div>'
+      : "";
 
   // gauge (Ola-smoothed)
   setGauge(share || 0);
@@ -638,7 +657,7 @@ function renderDiagnosis(vm) {
   $("diagRows").innerHTML =
     '<div class="diag-row" style="border-color:var(--green-dim)"><div class="k">Verdict — first matching rule wins</div>' +
     '<div class="v"><span class="verdict-chip ' + verdictClass(verdictName(vm.verdict)) + '">' + verdictName(vm.verdict) + "</span>" +
-    "<small>" + vm.verdict.split(" — ")[1] + "</small><small>Fired rule: " + vm.verdict_rule + "</small></div></div>" +
+    "<small>" + (vm.verdict.split(" — ")[1] || "") + "</small><small>Fired rule: " + vm.verdict_rule + "</small></div></div>" +
     rows.map(r => '<div class="diag-row"><div class="k">' + r[0] + '</div><div class="v">' + r[1] + "<small>" + r[2] + "</small></div></div>").join("");
   if (window.Motion) Motion.animate("#diagRows .diag-row", { opacity: [0, 1], x: [14, 0] }, { duration: .45, delay: (i) => i * 0.06 });
 
@@ -750,7 +769,7 @@ function renderDiary(diary, sourceNote) {
 /* ================= samples ================= */
 function loadSample(which) {
   const d = S[which];
-  renderDiagnosis(toViewModel(d, {}));
+  safeRenderDiagnosis(toViewModel(d, {}));
   const diary = which === "validator" ? S.validator_diary : S.jupiter_diary;
   renderDiary(diary, "The engine's real diary for this wallet — snapshots recorded by the Python tool on 2026-12-03. " + d.label_source + ".");
 }
@@ -815,15 +834,20 @@ async function liveCheck() {
     if (accounts === null) {
       // PARTIAL — SOL only; no verdict from half a wallet.
       const solUi = solLamports / 1e9;
-      const vm = { wallet, checked_at_utc: nowISO(), net_worth_usd: solUi * solPrice, position_count: 1,
+      const vm = { wallet, positions: [], checked_at_utc: nowISO(), net_worth_usd: solUi * solPrice, position_count: 1,
         priced_count: 1, unpriced_count: 0, largest: { mint: WSOL_MINT, symbol: "SOL", share_pct: 100, value_usd: solUi * solPrice },
         concentration_flag: true, dead_positions: [], dead_count: 0, stable_value_usd: 0, stable_ratio_pct: 0,
         verdict: "—", verdict_rule: "not issued on a partial check", verdict_index: -1,
         priced: [{ mint: WSOL_MINT, symbol: "SOL", name: "Solana", amount_ui: solUi, price_usd: solPrice, price_source: "coingecko_api", value_usd: solUi * solPrice }],
         unpriced: [], limits: S.validator.limits, sources };
-      renderDiagnosis(toViewModel(vm, { partial: true, label: "Live partial check from this browser",
-        partialNote: "The browser read this wallet's SOL balance (" + solUi.toFixed(4) + " SOL) via public RPC and priced it with CoinGecko — but every public RPC refused the token-account read to this web page, so the token positions could not be read here. No verdict is issued from half a wallet. Run the Python tool from the repo (see the README) for the full check." }));
-      setStatus("Partial check complete — SOL read and priced; token accounts were refused to this page by the public RPCs (see the banner). Nothing was invented to fill the gap.");
+      const partialNote = solUi > 0
+        ? "The browser read this wallet's SOL balance (" + solUi.toFixed(4) + " SOL) via public RPC and priced it with CoinGecko — but every public RPC refused the token-account read to this web page, so the token positions could not be read here. No verdict is issued from half a wallet. Run the Python tool from the repo (see the README) for the full check."
+        : "The browser read this wallet's SOL balance via public RPC and found no SOL — 0.0000 SOL. That does NOT prove this wallet is empty: every public RPC refused the token-account read to this web page, so the token accounts could not be read here and tokens may still exist in this wallet. No verdict is issued from half a wallet. Run the Python tool from the repo (see the README) for the full check.";
+      safeRenderDiagnosis(toViewModel(vm, { partial: true, label: "Live partial check from this browser",
+        partialNote }));
+      setStatus(solUi > 0
+        ? "Partial check complete — SOL read and priced; token accounts were refused to this page by the public RPCs (see the banner). Nothing was invented to fill the gap."
+        : "Partial check complete — no SOL found, and token accounts were refused to this page by the public RPCs (see the banner), so this wallet is NOT proven empty. Nothing was invented to fill the gap.");
       return;
     }
 
@@ -869,7 +893,7 @@ async function liveCheck() {
     const d = diagnose(wallet, solUi, wsolUi, positions, priceMap, solPrice, budgetSkipped);
     const vm = toViewModel(d, { checked_at_utc: nowISO(), label: "Live check from this browser", sources });
     vm.limits = S.validator.limits;
-    renderDiagnosis(vm);
+    const rendered = safeRenderDiagnosis(vm);
 
     // diary in localStorage
     const dkey = "ws_diary_" + wallet;
@@ -877,9 +901,10 @@ async function liveCheck() {
     diary.snapshots.push(snapshotOf(d, nowISO()));
     localStorage.setItem(dkey, JSON.stringify(diary));
     renderDiary(diary, "This wallet's diary in your browser — the engine's watch mode keeps the same diary on disk, unattended.");
-    setStatus("Full check complete — " + d.position_count + " positions, " + d.priced_count + " priced, verdict " + verdictName(d.verdict) + ". Snapshot added to this wallet's browser diary.");
+    if (rendered) setStatus("Full check complete — " + d.position_count + " positions, " + d.priced_count + " priced, verdict " + verdictName(d.verdict) + ". Snapshot added to this wallet's browser diary.");
   } catch (e) {
-    setStatus("The check failed: " + (e.message || e) + " — nothing was fabricated to fill the gap. The worked examples above always work.");
+    console.error("WalletSitter check failed:", e);
+    setStatus("The check failed — nothing was fabricated to fill the gap. The worked examples above always work.");
   } finally { btn.disabled = false; }
 }
 $("checkBtn").addEventListener("click", liveCheck);
