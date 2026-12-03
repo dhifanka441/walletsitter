@@ -331,24 +331,7 @@
 
     <div class="panel" id="diagPanel">
       <div id="partialSlot"></div>
-      <div class="diag-grid">
-        <div class="gauge-box">
-          <svg viewBox="0 0 300 190" role="img" aria-label="Concentration gauge">
-            <path d="M 30 165 A 120 120 0 0 1 270 165" fill="none" stroke="#22334a" stroke-width="17" stroke-linecap="round"/>
-            <path id="gaugeArc" d="M 30 165 A 120 120 0 0 1 270 165" fill="none" stroke="#35d99a" stroke-width="17" stroke-linecap="round"/>
-            <g font-size="10.5" fill="#6d8299" font-family="ui-monospace, Menlo, monospace">
-              <text x="30" y="185" text-anchor="middle">0%</text>
-              <text x="150" y="30" text-anchor="middle">50% flag line</text>
-              <text x="270" y="185" text-anchor="middle">100%</text>
-            </g>
-            <line id="gaugeFlag" x1="150" y1="33" x2="150" y2="52" stroke="#ff8a70" stroke-width="2.5"/>
-          </svg>
-          <div class="gauge-read" id="gaugeRead">0%</div>
-          <div class="gauge-lab" id="gaugeLab">of priced value in the largest position</div>
-        </div>
-        <div class="diag-rows" id="diagRows"></div>
-      </div>
-      <div class="rules" id="ruleTable"></div>
+      <div class="diag-rows" id="diagRows"></div>
     </div>
   </section>
 
@@ -371,6 +354,27 @@
           <div class="more-note" id="unpricedMore"></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- GAUGE + VERDICT RULES -->
+  <section class="block" id="analysis">
+    <div class="panel">
+        <div class="gauge-box">
+          <svg viewBox="0 0 300 190" role="img" aria-label="Concentration gauge">
+            <path d="M 30 165 A 120 120 0 0 1 270 165" fill="none" stroke="#22334a" stroke-width="17" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M 30 165 A 120 120 0 0 1 270 165" fill="none" stroke="#35d99a" stroke-width="17" stroke-linecap="round"/>
+            <g font-size="10.5" fill="#6d8299" font-family="ui-monospace, Menlo, monospace">
+              <text x="30" y="185" text-anchor="middle">0%</text>
+              <text x="150" y="30" text-anchor="middle">50% flag line</text>
+              <text x="270" y="185" text-anchor="middle">100%</text>
+            </g>
+            <line id="gaugeFlag" x1="150" y1="33" x2="150" y2="52" stroke="#ff8a70" stroke-width="2.5"/>
+          </svg>
+          <div class="gauge-read" id="gaugeRead">0%</div>
+          <div class="gauge-lab" id="gaugeLab">of priced value in the largest position</div>
+        </div>
+      <div class="rules" id="ruleTable"></div>
     </div>
   </section>
 
