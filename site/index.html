@@ -427,12 +427,12 @@
         <li><b>Worked examples always work.</b> The two sample diagnoses and the diary above are real outputs of the
           Python engine (run 2026-12-03), embedded in this page — no network needed.</li>
         <li><b>A live check tries, in order:</b> the PublicNode public RPC → the Solana public RPC.
-          Verified 2026-12-03: PublicNode answers a browser's SOL-balance read, but the free
-          public RPCs <b>refuse the token-account read (getTokenAccountsByOwner) to web-page origins</b>, and the
-          Solana public RPC refuses browser origins outright. So a live check here usually ends as an honest
-          <b>partial check</b> — SOL balance read and priced, token positions unread — and says so, with no verdict
-          invented from half the wallet. For a full check, run the Python tool from the repo (see the README) —
-          this page never asks you to paste an API key or any other credential anywhere.</li>
+          In practice (verified 2026-12-03), a web page can read your <b>SOL balance</b> this way, but Solana's
+          free public network will not hand a web page your <b>token list</b>. So a live check here usually ends
+          as a <b>partial check</b>: your SOL balance, read and priced, with a plain note that the token side
+          needs the full check — no verdict is ever invented from half a wallet. For a full check, run the
+          Python tool from the repo (see the README) — this page never asks you to paste an API key or any
+          other credential anywhere.</li>
         <li><b>Pricing mirrors the engine's keyless tiers.</b> Tier 1 is the CoinGecko API proper (coin list →
           markets, 250 at a time). CoinGecko's keyless per-address route allows only <b>one</b> contract address per
           request (verified live), so unlisted mints fall to tier 2, the GeckoTerminal public API, within a declared
@@ -630,7 +630,7 @@ function renderDiagnosis(vm) {
   // partial banner / empty-wallet banner
   const isEmpty = !vm.partial && verdictName(vm.verdict) === "EMPTY";
   $("partialSlot").innerHTML = vm.partial
-    ? '<div class="partial-banner"><b>PARTIAL CHECK — no verdict issued.</b> ' + vm.partialNote + "</div>"
+    ? '<div class="partial-banner"><b>Check complete — here is what this page could read.</b> ' + vm.partialNote + "</div>"
     : isEmpty
       ? '<div class="empty-banner"><div class="empty-head">This wallet is empty — nothing in it yet.</div>' +
         '<div class="empty-sub">The full check read this wallet\'s SOL balance and every token account, and found no balances at all. An empty result is a real result, not an error — so WalletSitter says it plainly and issues the EMPTY verdict below.</div></div>'
@@ -672,7 +672,7 @@ function renderDiagnosis(vm) {
     "—"
   ];
   $("ruleTable").innerHTML = vm.partial
-    ? '<div class="rule"><div class="n">!</div><div><span class="if">Verdict rules not applied.</span><div class="then">A verdict is only issued from a complete holdings read; this check could not read the token accounts, so WalletSitter reports the partial figures above and stops there.</div></div></div>'
+    ? '<div class="rule"><div class="n">!</div><div><span class="if">Why there is no verdict here.</span><div class="then">A health verdict needs the full holdings list. This page could read your SOL but not your tokens, so WalletSitter shows the balance above and leaves the verdict to the full check — nothing is guessed.</div></div></div>'
     : VERDICT_RULES.map((r, i) => {
         const fired = i === vm.verdict_index;
         const cls = fired ? ("rule fired" + (verdictClass(verdictName(r[1])) === "flag" ? " fired-coral" : "")) : "rule";
@@ -841,13 +841,13 @@ async function liveCheck() {
         priced: [{ mint: WSOL_MINT, symbol: "SOL", name: "Solana", amount_ui: solUi, price_usd: solPrice, price_source: "coingecko_api", value_usd: solUi * solPrice }],
         unpriced: [], limits: S.validator.limits, sources };
       const partialNote = solUi > 0
-        ? "The browser read this wallet's SOL balance (" + solUi.toFixed(4) + " SOL) via public RPC and priced it with CoinGecko — but every public RPC refused the token-account read to this web page, so the token positions could not be read here. No verdict is issued from half a wallet. Run the Python tool from the repo (see the README) for the full check."
-        : "The browser read this wallet's SOL balance via public RPC and found no SOL — 0.0000 SOL. That does NOT prove this wallet is empty: every public RPC refused the token-account read to this web page, so the token accounts could not be read here and tokens may still exist in this wallet. No verdict is issued from half a wallet. Run the Python tool from the repo (see the README) for the full check.";
+        ? "You hold " + solUi.toFixed(4) + " SOL ≈ " + fmtUSD(solUi * solPrice, solUi * solPrice >= 10000 ? 0 : 2) + " — that is the balance this page read from Solana and priced with CoinGecko. A web page can't read your token list from Solana's public network, so no health verdict is invented here: the worked examples on this page show full verdicts from the engine, and the command-line check reads everything."
+        : "You hold 0 SOL — no SOL balance was found. That does not prove this wallet is empty: a web page can't read your token list from Solana's public network, so tokens may still exist here and no health verdict is invented. The worked examples on this page show full verdicts from the engine, and the command-line check reads everything.";
       safeRenderDiagnosis(toViewModel(vm, { partial: true, label: "Live partial check from this browser",
         partialNote }));
       setStatus(solUi > 0
-        ? "Partial check complete — SOL read and priced; token accounts were refused to this page by the public RPCs (see the banner). Nothing was invented to fill the gap."
-        : "Partial check complete — no SOL found, and token accounts were refused to this page by the public RPCs (see the banner), so this wallet is NOT proven empty. Nothing was invented to fill the gap.");
+        ? "Check complete — your SOL balance is below. For the full health verdict, this page is limited (see why under the result), or run the full check from the command line."
+        : "Check complete — no SOL was found in this wallet, and this page couldn't read the token list, so the wallet isn't proven empty. See why under the result, or run the full check from the command line.");
       return;
     }
 
