@@ -93,13 +93,6 @@
   .check-status { margin-top: 12px; font-size: .9rem; color: var(--muted); min-height: 1.2em; }
   .check-status .step-on { color: var(--green); }
 
-  details.keybox { margin-top: 14px; font-size: .86rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
-  details.keybox summary { cursor: pointer; font-weight: 650; color: var(--green); }
-  details.keybox .krow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  details.keybox input { flex: 1 1 250px; font: inherit; font-size: .85rem; padding: 9px 12px; border-radius: 10px;
-    border: 1px solid var(--line2); background: var(--ink2); color: var(--text); }
-  details.keybox p { margin: 8px 0 0; line-height: 1.55; }
-
   /* worked example / diagnosis cards */
   .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
     border-radius: var(--radius); box-shadow: 0 18px 40px rgba(0,0,0,.32); }
@@ -282,22 +275,6 @@
           <button class="chipbtn" id="exJupiter">Jupiter community wallet · $375.5M</button>
         </div>
         <div class="check-status" id="checkStatus"></div>
-        <details class="keybox">
-          <summary>Power options — your own CoinGecko key &amp; Solana RPC</summary>
-          <div class="krow">
-            <input id="cgKey" type="password" autocomplete="off" placeholder="CoinGecko Pro API key (optional)">
-            <input id="rpcUrl" type="text" spellcheck="false" autocomplete="off" placeholder="Your Solana RPC URL (optional)">
-          </div>
-          <p>Both stay in this browser (localStorage) and are sent only to the services they belong to.
-             A key upgrades pricing to CoinGecko's onchain endpoints with no keyless tiers or budget.
-             Your own RPC URL is the reliable way to run a <b>full</b> live check here: the free public
-             RPCs refuse the token-account read to web pages (verified 2026-12-03 — see “What this page
-             can and cannot do” below).</p>
-          <div class="krow">
-            <button class="btn btn-ghost" id="saveKeys" type="button">Save</button>
-            <button class="btn btn-ghost" id="clearKeys" type="button">Clear</button>
-          </div>
-        </details>
       </div>
     </div>
 
@@ -445,17 +422,19 @@
       <ul class="limits">
         <li><b>Worked examples always work.</b> The two sample diagnoses and the diary above are real outputs of the
           Python engine (run 2026-12-03), embedded in this page — no network needed.</li>
-        <li><b>A live check tries, in order:</b> your own RPC URL if you gave one → the PublicNode public RPC →
-          the Solana public RPC. Verified 2026-12-03: PublicNode answers a browser's SOL-balance read, but the free
+        <li><b>A live check tries, in order:</b> the PublicNode public RPC → the Solana public RPC.
+          Verified 2026-12-03: PublicNode answers a browser's SOL-balance read, but the free
           public RPCs <b>refuse the token-account read (getTokenAccountsByOwner) to web-page origins</b>, and the
-          Solana public RPC refuses browser origins outright. So a keyless live check here usually ends as an honest
+          Solana public RPC refuses browser origins outright. So a live check here usually ends as an honest
           <b>partial check</b> — SOL balance read and priced, token positions unread — and says so, with no verdict
-          invented from half the wallet. Paste your own RPC URL above for a full live check.</li>
+          invented from half the wallet. For a full check, run the Python tool from the repo (see the README) —
+          this page never asks you to paste an API key or any other credential anywhere.</li>
         <li><b>Pricing mirrors the engine's keyless tiers.</b> Tier 1 is the CoinGecko API proper (coin list →
           markets, 250 at a time). CoinGecko's keyless per-address route allows only <b>one</b> contract address per
           request (verified live), so unlisted mints fall to tier 2, the GeckoTerminal public API, within a declared
-          budget of 240 mints per check; beyond it they are reported UNPRICED with that reason. With your own
-          CoinGecko Pro key, every mint is priced through CoinGecko's onchain endpoints — no tiers, no budget.</li>
+          budget of 240 mints per check; beyond it they are reported UNPRICED with that reason. Run from the
+          command line with a CoinGecko Pro key configured (see the repo's .env.example), the Python engine
+          prices every mint through CoinGecko's onchain endpoints instead — no tiers, no budget.</li>
         <li><b>The diary on this page</b> is kept in your browser (localStorage) for wallets you fully check here;
           the engine's diary files and watch mode live in the Python tool.</li>
       </ul>
@@ -809,11 +788,10 @@ async function jget(url, headers, sources, kind) {
 
 async function liveCheck() {
   const wallet = $("addrInput").value.trim();
-  const key = $("cgKey").value.trim(), visitorRpc = $("rpcUrl").value.trim();
   if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(wallet)) { setStatus("That does not look like a Solana address (base58, 32–44 characters). Nothing was fetched."); return; }
   const btn = $("checkBtn"); btn.disabled = true;
   const sources = [];
-  const endpoints = [...new Set([visitorRpc, "https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"].filter(Boolean))];
+  const endpoints = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
   try {
     setStatus('<span class="step-on">●</span> Reading the wallet from Solana RPC…');
     const bal = await rpcCall(endpoints, "getBalance", [wallet], sources);
@@ -844,7 +822,7 @@ async function liveCheck() {
         priced: [{ mint: WSOL_MINT, symbol: "SOL", name: "Solana", amount_ui: solUi, price_usd: solPrice, price_source: "coingecko_api", value_usd: solUi * solPrice }],
         unpriced: [], limits: S.validator.limits, sources };
       renderDiagnosis(toViewModel(vm, { partial: true, label: "Live partial check from this browser",
-        partialNote: "The browser read this wallet's SOL balance (" + solUi.toFixed(4) + " SOL) via public RPC and priced it with CoinGecko — but every public RPC refused the token-account read to this web page, so the token positions could not be read here. No verdict is issued from half a wallet. Run the Python tool, or paste your own RPC URL in the power options, for the full check." }));
+        partialNote: "The browser read this wallet's SOL balance (" + solUi.toFixed(4) + " SOL) via public RPC and priced it with CoinGecko — but every public RPC refused the token-account read to this web page, so the token positions could not be read here. No verdict is issued from half a wallet. Run the Python tool from the repo (see the README) for the full check." }));
       setStatus("Partial check complete — SOL read and priced; token accounts were refused to this page by the public RPCs (see the banner). Nothing was invented to fill the gap.");
       return;
     }
@@ -861,20 +839,7 @@ async function liveCheck() {
     const priceMap = {};
     const budgetSkipped = new Set();
 
-    if (key) {
-      // visitor Pro key → CoinGecko onchain multi, batches of 30
-      let ok = true;
-      for (let i = 0; i < mints.length && ok; i += 30) {
-        const batch = mints.slice(i, i + 30);
-        try {
-          const data = await jget("https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/multi/" + batch.join(","),
-            { "x-cg-pro-api-key": key }, sources);
-          for (const t of (data.data || [])) priceMap[t.attributes.address] = { symbol: t.attributes.symbol, name: t.attributes.name, price_usd: parseFloat(t.attributes.price_usd), price_source: "coingecko_api" };
-        } catch (e) { ok = false; }
-      }
-      if (!ok) sources.push({ kind: "note", url: "Visitor-key pricing failed partway — keyless tiers used for the rest.", fetched_at_utc: nowISO() });
-    }
-    // keyless tier 1: CoinGecko coin list → markets (also the fallback if a key failed)
+    // keyless tier 1: CoinGecko coin list → markets
     let remaining = mints.filter(m => !priceMap[m]);
     if (remaining.length) {
       try {
@@ -919,23 +884,6 @@ async function liveCheck() {
 }
 $("checkBtn").addEventListener("click", liveCheck);
 $("addrInput").addEventListener("keydown", e => { if (e.key === "Enter") liveCheck(); });
-
-// keys persistence (sibling pattern)
-(function () {
-  const k = localStorage.getItem("ws_cg_key"), r = localStorage.getItem("ws_rpc_url");
-  if (k) $("cgKey").value = k; if (r) $("rpcUrl").value = r;
-  const fromUrl = new URLSearchParams(location.search).get("key");
-  if (fromUrl) $("cgKey").value = fromUrl;
-  $("saveKeys").addEventListener("click", () => {
-    localStorage.setItem("ws_cg_key", $("cgKey").value.trim());
-    localStorage.setItem("ws_rpc_url", $("rpcUrl").value.trim());
-    setStatus("Saved in this browser only.");
-  });
-  $("clearKeys").addEventListener("click", () => {
-    localStorage.removeItem("ws_cg_key"); localStorage.removeItem("ws_rpc_url");
-    $("cgKey").value = ""; $("rpcUrl").value = ""; setStatus("Cleared.");
-  });
-})();
 
 /* ================= intro + ambient animation ================= */
 window.addEventListener("load", () => {
