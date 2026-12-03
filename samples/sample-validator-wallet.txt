@@ -1,0 +1,107 @@
+========================================================================
+WALLETSITTER — wallet health check
+Wallet:  E9hD3ikumJx1GVswDjnpCt6Uu4WG5mz1PDWCqdE5uhmo
+Checked: 2026-12-03T14:03:36Z (UTC)
+========================================================================
+
+HOLDINGS (priced, largest first)
+TOKEN                     AMOUNT         PRICE           VALUE   SHARE
+SOL                       2.0882          65.5          136.78  100.0%
+POVT                    130.0000   7.02943e-06            0.00    0.0%
+XSB                     125.0000   4.35617e-06            0.00    0.0%
+CNS                       0.0239    0.00291774            0.00    0.0%
+AIDS                      4.0000   2.01485e-06            0.00    0.0%
+CNR                       0.0001   0.000316814            0.00    0.0%
+
+UNPRICED TOKENS (CoinGecko does not price these; raw balances only, no value invented)
+  ?                   35,229.0293  mint HivsTA1FRJ3WjusCAzzHgCTcWhMH6EQ3RywAUh7HmNWT  (1 account(s)) — not priced by CoinGecko
+  ?                        2.0000  mint 2znw8JBTW1w2HBNiRwsTpbunjZVZ3uiGdHUt9M72i2oN  (1 account(s)) — not priced by CoinGecko
+  SACHI                    5.5640  mint SAcHiYijzFQxerTHDzEtQadyQ1E1VdxZZxfUqznC96f  (1 account(s)) — not priced by CoinGecko
+  N/A                 10,000.0000  mint 9neVeRePK8FSm4z8vX33MSNxoWm8Z5WeSHa9CBZhnDa6  (1 account(s)) — not priced by CoinGecko
+  PUH                      1.0000  mint AHHDgYVQp3C8gFTremS2F3wgrVyWa3K1BYYeuPWJpump  (1 account(s)) — not priced by CoinGecko
+  NFT                      2.0000  mint XzR7CUMqhDBzbAm4aUNvwhVCxjWGn1KEvqTp3Y8fFCD  (1 account(s)) — not priced by CoinGecko
+  ?                       23.0000  mint FupS4QcdGGsUsbqkB7Da5J3DeV2wEKhZKwt9f7jxKvbm  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint 5CNZVCzwCop6GWQ7tRJguRmpgWhwwFyXNKK1hnbHRzkB  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint CZb4hTbEcgeZGGJFnqG1h72SZFrxKdfRCdUP4RtcJTBj  (1 account(s)) — not priced by CoinGecko
+  ?            62,592,410,707,063.0000  mint tvcUX2gkQWsPYK2Uq7DeuX9ZJTFF9V3BGJ2isfLMgrg  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint 9MDcruLwsRufRqSBRqtfEtMmZbsVfRBMutW1bzFRpLx6  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint 3xaGtjea4VYkWSAn1x1Rj1k8Tqbm1gEXuGfnP7tXJmP5  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint AynRtCA14b3jAT98aPWQXaE72TeaVVsSD8dpqgV35k62  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint DTC7tTwxv93z3T1fQS3kpGn6cwR5B7uK2mLK6vX2NCBU  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint BZGCHdZ2joDAgPgxoBZmjkqxqZArSg8TsokwZ86xJpT3  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint 69H51veYUHz3ZW91qUTxvxtZLt8Gr22GQT7etNJmagGW  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint C5HKZaG8TGwuxKf44StnbRpAoMrsSrAWCcLk11Br6GDV  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint 24Wf9N8Zku8BvGuiiyEWjdx8u52xH9dPfW85kCvE74DB  (1 account(s)) — not priced by CoinGecko
+  N/A                  1,000.0000  mint vPtS4ywrbEuufwPkBXsCYkeTBfpzCd6hF52p8kJGt9b  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint 3HUF8ZCF74zLiFMSDYw447vqyZcrLHFB3Gso9nd3DaKq  (1 account(s)) — not priced by CoinGecko
+  ?                       32.0000  mint snyeLBXg9nwn7b7zF33ye3fQJiFkq4KYbJDVxfUaTec  (1 account(s)) — not priced by CoinGecko
+  何小阳                 10,000.0000  mint 9f91uxedMaSe1xQAqVjvh4gcaxmGts6XhcPWDMnshgan  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint DL23jAY3qCG7G9W1fSQETzMjLmwUL9hKmiwEedCDK9ww  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint 9PMjMPW5tTzJF6ebZCdfcY1NhMwo56dDW58mM6UgV81q  (1 account(s)) — not priced by CoinGecko
+  TST                      1.0000  mint 9TZdEHj31x9jHoAJzLHCiHmHhyWzsg3rAVYTLa7NBAGS  (1 account(s)) — not priced by CoinGecko
+  ?                        7.0000  mint AQ5ihon9NynnNHTxk7CnixXE9dY7QQsUAz7sBwyNmpmS  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint Eh5cLDCxhaNwzh2pvMaySbF9P1pEdAFCaqjbiGDP8oST  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint DMxcrp54h4kC4G2chJYqtq7RQVqtQZ3hzzBq95Q1ZzT6  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint 2KKKuf83tqVs32BEGUkJSEz9oYo8ACKK2U8Y8bwFaWF2  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint 8k5tSs82kVPMpRyCgUwfREULScMwsWf1TAWKUfbKvSsV  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint C73cnBgAWjEsPEicrWPBxFdNQ4WNZJdChFYEaK5u5R43  (1 account(s)) — not priced by CoinGecko
+  ?                   35,229.0293  mint 2rc1w62BpV3V8YtWhDgKPzGyrbUXZEkrG96M6474J4Au  (1 account(s)) — not priced by CoinGecko
+  ?                        1.0000  mint 6fEvpDpxiLe3BXbLvD19eVANvwdqBVkSC3747ub4N9E1  (1 account(s)) — not priced by CoinGecko
+  SOURCE                   0.9700  mint 2XpTJbAYnsHoW39URC5LPf1Yjv7mXdQaB5Aiihsvm9Ce  (1 account(s)) — not priced by CoinGecko
+
+DIAGNOSIS
+  Net worth (priced holdings): $136.78
+  Positions: 40 total — 6 priced, 34 unpriced
+  Concentration: largest position SOL = 100.0% of priced value ($136.78)  <-- OVER the concentration flag line
+  Dead positions (< $1.00 each): 5: POVT ($0.00), XSB ($0.00), CNS ($0.00), AIDS ($0.00), CNR ($0.00)
+  Stablecoin ratio: 0.0% of priced value ($0.00 in recognised stablecoins)
+
+VERDICT
+  ONE-TOKEN WALLET — a single position is at least 80% of everything priced; the wallet rises and falls with one token.
+  Fired rule: Largest position >= 80% of priced value
+
+VERDICT RULES (first match wins — each rule printed with the measured input it was tested against)
+     1. IF Wallet holds no positions at all [measured: positions = 40]
+        THEN EMPTY — this wallet holds no SOL and no token balances.
+     2. IF No priced value at all [measured: priced value = $136.78]
+        THEN UNPRICED — CoinGecko prices none of this wallet's holdings; no health verdict is issued.
+ >>> 3. IF Largest position >= 80% of priced value [measured: largest share = 100.0% (line: 80%)]
+        THEN ONE-TOKEN WALLET — a single position is at least 80% of everything priced; the wallet rises and falls with one token.
+     4. IF Largest position >= 50% of priced value [measured: largest share = 100.0% (line: 50%)]
+        THEN CONCENTRATED — one position is over half the priced value.
+     5. IF Dead (sub-$1) positions are at least half of priced positions [measured: dead positions = 5 of 6 priced (line: at least half)]
+        THEN DUST-HEAVY — most priced positions are below the $1 dust line; the wallet is mostly leftovers.
+     6. IF Stablecoins >= 50% of priced value [measured: stablecoin ratio = 0.0% (line: 50%)]
+        THEN DEFENSIVE — most priced value sits in recognised stablecoins.
+     7. IF None of the above [measured: —]
+        THEN DIVERSIFIED — no single position dominates and dead positions are a minority.
+
+SINCE LAST CHECK (2026-12-03T14:03:22Z)
+  Net worth: +0.00 USD (+0.00%)
+  Concentration drift: +0.0 pp
+  Stablecoin ratio drift: +0.0 pp
+  No material change since the last check.
+
+THRESHOLDS (declared, applied exactly as printed)
+  Dust line: a priced position under $1.00 is a dead position
+  Concentration flag line: 50% of priced value
+  Stablecoins recognised by mint: FDUSD, USD1, USDC, USDCet (bridged), USDH, USDS, USDT, pyUSD
+
+LIMITS
+  - Net worth counts PRICED holdings only. Unpriced tokens are listed with their raw balances and carry no invented value, so a wallet heavy in unlisted tokens is worth more than the figure printed here — by an amount nobody can honestly state.
+  - CoinGecko prices fungible tokens. NFT / collectible positions (typically 0-decimal, amount 1) are not priced by these endpoints and appear under UNPRICED.
+  - Stablecoin ratio recognises stablecoins by mint address from a short named list (USDC, USDT, pyUSD, USDH, USDS, USD1, FDUSD, bridged USDCet) — never by symbol, which any token can fake.
+  - Prices are CoinGecko spot prices at check time; in keyless mode, tokens CoinGecko has not listed are priced via the GeckoTerminal public API (CoinGecko's onchain product) within a declared per-check budget, and every row carries its price source. Prices move between checks, which is exactly what the diary records.
+  - This is a read-only health check, not financial advice. WalletSitter holds no keys and signs nothing.
+
+SOURCES (every figure traces to one of these)
+  - [coingecko_api] https://api.coingecko.com/api/v3/coins/list?include_platform=true @ 2026-12-03T13:58:40Z [cache] urllib
+  - [coingecko_api] https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=centric-swap&per_page=250&page=1 @ 2026-12-03T14:03:17Z [cache] urllib
+  - [geckoterminal_public] https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/HivsTA1FRJ3WjusCAzzHgCTcWhMH6EQ3RywAUh7HmNWT,2znw8JBTW1w2HBNiRwsTpbunjZVZ3uiGdHUt9M72i2oN,SAcHiYijzFQxerTHDzEtQadyQ1E1VdxZZxfUqznC96f,9neVeRePK8FSm4z8vX33MSNxoWm8Z5WeSHa9CBZhnDa6,AHHDgYVQp3C8gFTremS2F3wgrVyWa3K1BYYeuPWJpump,XzR7CUMqhDBzbAm4aUNvwhVCxjWGn1KEvqTp3Y8fFCD,FupS4QcdGGsUsbqkB7Da5J3DeV2wEKhZKwt9f7jxKvbm,5CNZVCzwCop6GWQ7tRJguRmpgWhwwFyXNKK1hnbHRzkB,CZb4hTbEcgeZGGJFnqG1h72SZFrxKdfRCdUP4RtcJTBj,PhiLR4JDZB9z92rYT5xBXKCxmq4pGB1LYjtybii7aiS,tvcUX2gkQWsPYK2Uq7DeuX9ZJTFF9V3BGJ2isfLMgrg,9MDcruLwsRufRqSBRqtfEtMmZbsVfRBMutW1bzFRpLx6,3xaGtjea4VYkWSAn1x1Rj1k8Tqbm1gEXuGfnP7tXJmP5,AynRtCA14b3jAT98aPWQXaE72TeaVVsSD8dpqgV35k62,DTC7tTwxv93z3T1fQS3kpGn6cwR5B7uK2mLK6vX2NCBU,BZGCHdZ2joDAgPgxoBZmjkqxqZArSg8TsokwZ86xJpT3,69H51veYUHz3ZW91qUTxvxtZLt8Gr22GQT7etNJmagGW,C5HKZaG8TGwuxKf44StnbRpAoMrsSrAWCcLk11Br6GDV,24Wf9N8Zku8BvGuiiyEWjdx8u52xH9dPfW85kCvE74DB,vPtS4ywrbEuufwPkBXsCYkeTBfpzCd6hF52p8kJGt9b,3HUF8ZCF74zLiFMSDYw447vqyZcrLHFB3Gso9nd3DaKq,snyeLBXg9nwn7b7zF33ye3fQJiFkq4KYbJDVxfUaTec,9f91uxedMaSe1xQAqVjvh4gcaxmGts6XhcPWDMnshgan,DL23jAY3qCG7G9W1fSQETzMjLmwUL9hKmiwEedCDK9ww,4UuGQgkD3rSeoXatXRWwRfRd21G87d5LiCfkVzNNv1Tt,9PMjMPW5tTzJF6ebZCdfcY1NhMwo56dDW58mM6UgV81q,9TZdEHj31x9jHoAJzLHCiHmHhyWzsg3rAVYTLa7NBAGS,AQ5ihon9NynnNHTxk7CnixXE9dY7QQsUAz7sBwyNmpmS,5STJWBrKaLdFX649gGN1yq8CNyPVmZPVZi5jNuXSSVgC,Eh5cLDCxhaNwzh2pvMaySbF9P1pEdAFCaqjbiGDP8oST @ 2026-12-03T14:03:20Z [cache] urllib
+  - [geckoterminal_public] https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/DMxcrp54h4kC4G2chJYqtq7RQVqtQZ3hzzBq95Q1ZzT6,2KKKuf83tqVs32BEGUkJSEz9oYo8ACKK2U8Y8bwFaWF2,8k5tSs82kVPMpRyCgUwfREULScMwsWf1TAWKUfbKvSsV,C73cnBgAWjEsPEicrWPBxFdNQ4WNZJdChFYEaK5u5R43,2rc1w62BpV3V8YtWhDgKPzGyrbUXZEkrG96M6474J4Au,6fEvpDpxiLe3BXbLvD19eVANvwdqBVkSC3747ub4N9E1,C4y2eQvG98sLVS8sSTwFBheKUKRqYUTE6PVTJF5pump,2XpTJbAYnsHoW39URC5LPf1Yjv7mXdQaB5Aiihsvm9Ce @ 2026-12-03T14:03:22Z [cache] urllib
+  - [coingecko_api] https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana&price_change_percentage=24h @ 2026-12-03T14:03:08Z [cache] urllib
+  - [solana_rpc] getBalance @ 2026-12-03T14:03:34Z urllib
+  - [solana_rpc] getTokenAccountsByOwner @ 2026-12-03T14:03:35Z urllib
+  - [solana_rpc] getTokenAccountsByOwner @ 2026-12-03T14:03:36Z urllib
+
+Data from CoinGecko API

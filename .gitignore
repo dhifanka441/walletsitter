@@ -1,0 +1,7 @@
+.env
+cache/
+out/
+diary/
+watchlist.json
+__pycache__/
+*.pyc
